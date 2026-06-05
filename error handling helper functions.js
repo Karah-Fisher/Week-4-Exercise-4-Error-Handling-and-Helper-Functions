@@ -32,10 +32,21 @@ function validateUserInput(input = {}) {
 
 // TODO: Create a function that demonstrates multiple error types
 
-function demonstrateErrors(type = '') {
+// 1. Define a explicit Custom Error Class as requested for demonstration
+class ValidationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "ValidationError"; // Sets the error name to your custom class name
+  }
+}
+
+function demonstrateErrors(type) {
   try {
-    const normalizedType = typeof type === 'string' ? type.trim().toLowerCase() : String(type).toLowerCase();
-    switch (normalizedType) {
+    switch (type.toLowerCase()) {
+      case 'custom':
+        // Demonstrating throwing a custom error explicitly as requested
+        throw new ValidationError("This is a custom validation failure!");
+
       case 'reference':
         // Throws ReferenceError because the variable does not exist
         return nonExistentVariable;
@@ -49,14 +60,11 @@ function demonstrateErrors(type = '') {
         // Throws RangeError because arrays cannot have a negative length
         return new Array(-1);
 
-      case 'syntax':
-        // Throws SyntaxError using eval (normal runtime parsing avoids this)
-        return eval('const x = ;');
-
       default:
         throw new Error(`Unknown error type demonstration requested: ${type}`);
     }
   } catch (error) {
+    // Logs the error details directly to the console as requested for submission
     console.error(`Caught an expected ${error.name}: ${error.message}`);
     return { name: error.name, message: error.message };
   }
