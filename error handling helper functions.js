@@ -1,7 +1,14 @@
 // TODO: Create a function that validates user input
 
-function validateUserInput(input) {
+function validateUserInput(input = {}) {
   const errors = {};
+
+  if (typeof input !== 'object' || input === null) {
+    return {
+      valid: false,
+      errors: { input: 'Input must be an object with username, email, and password fields.' }
+    };
+  }
 
   if (!input.username || typeof input.username !== 'string' || input.username.trim().length < 3) {
     errors.username = 'Username must be at least 3 characters long.';
@@ -25,9 +32,10 @@ function validateUserInput(input) {
 
 // TODO: Create a function that demonstrates multiple error types
 
-function demonstrateErrors(type) {
+function demonstrateErrors(type = '') {
   try {
-    switch (type.toLowerCase()) {
+    const normalizedType = typeof type === 'string' ? type.trim().toLowerCase() : String(type).toLowerCase();
+    switch (normalizedType) {
       case 'reference':
         // Throws ReferenceError because the variable does not exist
         return nonExistentVariable;
@@ -54,7 +62,6 @@ function demonstrateErrors(type) {
   }
 }
 
-}
 
 // TODO: Create a collection of helper functions for string manipulation
 
@@ -63,24 +70,28 @@ const StringUtils = {
    * Capitalizes the first letter of every word in a string.
    */
   titleCase: (str) => {
-    if (!str) return '';
-    return str.toLowerCase().replace(/(^|\s)\S/g, (L) => L.toUpperCase());
+    if (str == null) return '';
+    const text = String(str).trim();
+    if (!text) return '';
+    return text.toLowerCase().replace(/(^|\s)\S/g, (L) => L.toUpperCase());
   },
 
   /**
    * Truncates a string to a specific length and appends an ellipsis.
    */
   truncate: (str, maxLength = 30) => {
-    if (!str || str.length <= maxLength) return str;
-    return str.slice(0, maxLength) + '...';
+    if (str == null) return '';
+    const text = String(str);
+    if (text.length <= maxLength) return text;
+    return text.slice(0, maxLength) + '...';
   },
 
   /**
    * Converts a string into a URL-friendly slug.
    */
   slugify: (str) => {
-    if (!str) return '';
-    return str
+    if (str == null) return '';
+    return String(str)
       .toLowerCase()
       .trim()
       .replace(/[^\w\s-]/g, '')
